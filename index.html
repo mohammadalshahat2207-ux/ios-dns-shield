@@ -37,6 +37,7 @@
 <div class="center"><h3 id="name"></h3><p id="desc"></p></div>
 <button class="primary" id="download"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Download .mobileconfig</button>
 <details><summary><svg viewBox="0 0 24 24"><path d="M6 7l-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>Preview XML</summary><pre id="xml" tabindex="0"></pre><button id="copy">Copy raw XML</button></details>
+<details style="margin-top:8px"><summary>Seeing “Invalid Profile”?</summary><p style="font-size:14px;margin:10px 0">Remove the failed download in Settings. Open this page in Safari and try the standard file below. It uses AdGuard Family on Wi-Fi and cellular with no custom settings. If it saves to Files, tap it there.</p><a style="color:#006949;font-weight:600" href="AdGuard-Family.mobileconfig" download>Download standard AdGuard Family profile</a></details>
 </section>
 <section><h2><svg viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M11 19h2"/></svg>Install &amp; lock down</h2>
 <ol><li><b>Download in Safari</b><p>Tap Download, then Allow. If Safari saves a file, open it in Files.</p></li>
@@ -80,8 +81,9 @@ function build(){
  if(invalid){$('xml').textContent='';return}
  const url=['https://family.adguard-dns.com/dns-query','https://family.cloudflare-dns.com/dns-query','https://dns.nextdns.io/'+id][index]
  const base='io.github.dnsshield.profile'
- const dns={PayloadType:'com.apple.dnsSettings.managed',PayloadVersion:1,PayloadIdentifier:base+'.dns',PayloadUUID:uuid(),PayloadDisplayName:providers[index],DNSSettings:{DNSProtocol:'HTTPS',ServerURL:url},OnDemandRules:on?[{Action:'Connect'}]:[{InterfaceTypeMatch:'WiFi',Action:'Connect'},{Action:'Disconnect'}]}
- const profile={PayloadType:'Configuration',PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uuid(),PayloadDisplayName:title,PayloadDescription:description,PayloadContent:[dns]}
+ const dns={PayloadType:'com.apple.dnsSettings.managed',PayloadVersion:1,PayloadIdentifier:base+'.dns',PayloadUUID:uuid(),PayloadDisplayName:providers[index],DNSSettings:{DNSProtocol:'HTTPS',ServerURL:url}}
+ if(!on)dns.OnDemandRules=[{InterfaceTypeMatch:'WiFi',Action:'Connect'},{Action:'Disconnect'}]
+ const profile={PayloadType:'Configuration',PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uuid(),PayloadDisplayName:title,PayloadOrganization:'ENG ALSHAHAT',PayloadDescription:description,PayloadContent:[dns]}
  $('xml').textContent='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n'+plist(profile)+'\n</plist>\n'
 }
 $('settings').oninput=build
@@ -90,8 +92,8 @@ function valid(){if($('xml').textContent)return true;$('pid').focus();return fal
 $('download').onclick=()=>{
  if(!valid())return
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([$('xml').textContent],{type:'application/x-apple-aspen-config'}))
- a.download='DNS-Content-Shield.mobileconfig'
+ a.href=URL.createObjectURL(new Blob([new TextEncoder().encode($('xml').textContent)],{type:'application/x-apple-aspen-config'}))
+ a.download='DNS-Shield-v2.mobileconfig'
  document.body.append(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  build()
