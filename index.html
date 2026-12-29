@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>iOS DNS Shield Generator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f8;color:#152530;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--green:#007957;--line:#dce4e4}header{background:white;border-bottom:1px solid var(--line)}main,nav,footer{width:min(1080px,92%);margin:auto}nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{height:70px}strong,button,label,summary,b{font-weight:600}strong,button,h2,summary,.local{display:flex;align-items:center;gap:9px}strong{font-size:20px;letter-spacing:-.6px}svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}strong svg{width:34px;height:36px}button,input,textarea{font:inherit;color:inherit;border:1px solid #cdd8db;border-radius:9px;background:white;padding:11px 13px}button{justify-content:center;font-size:14px;font-weight:600;cursor:pointer;padding:9px 14px}button:hover,.option:hover{border-color:var(--green);background:#f3fcf8}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.045em;line-height:1.17;margin:0 0 10px}p{margin:0;color:#536472}.intro{margin:36px 0 27px}.local{color:#006949;background:#e5f6ee;font-size:13px;padding:7px 12px;border-radius:30px;white-space:nowrap;font-weight:600}.local svg{width:16px}.grid,aside,.fields{display:grid;gap:22px;align-items:start}.grid{grid-template-columns:1.24fr 1fr}section{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:0 2px 4px #173c4210;min-width:0}aside{min-width:0}h2{font-size:19px;letter-spacing:-.45px;margin:0 0 17px}h2 svg,summary svg{color:var(--green)}.option{display:flex;align-items:center;gap:14px;cursor:pointer;border:1px solid #d5dedf;border-radius:11px;margin-top:11px;padding:15px;min-height:82px}.option.active{background:#effbf6;border-color:#008b62;box-shadow:inset 0 0 0 .5px #008b62}.option svg{width:37px;height:38px;stroke:none}.option span{flex:1}small{display:block;font-size:13px;color:#536472;font-weight:400;margin-top:3px}input[type=radio]{margin:0;width:19px;height:19px;accent-color:var(--green);flex:none}hr{border:0;border-top:1px solid var(--line);margin:25px 0 21px}.fields{grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px}.option,.switch{font-size:15px}input[type=text],textarea{width:100%;font-weight:400;font-size:16px;margin-top:7px;min-width:0}.fields label{min-width:0}em{font-size:12px;color:#60707a;font-style:normal;font-weight:400}.switch{margin-top:22px;cursor:pointer}.switch input{appearance:none;-webkit-appearance:none;background:#89969c;width:44px;padding:3px;border:0;border-radius:20px;flex:none;margin:0}.switch input:checked,.primary{background:var(--green);color:white}.switch input:before{content:"";display:block;background:white;width:19px;height:19px;border-radius:50%}.switch input:checked:before{transform:translateX(19px)}.hero{margin:-25px -25px 17px;background:radial-gradient(#a4d9c977 .9px,transparent 1px) 0 0/15px 15px,#e6f8f1;border-radius:15px 15px 0 0;display:flex;justify-content:center;overflow:hidden}.hero svg{width:100%;height:135px}.center{text-align:center;overflow-wrap:anywhere}h3{font-size:21px;letter-spacing:-.5px;margin:0 0 3px}.primary{width:100%;border:0;padding:14px;margin:19px 0 14px;font-size:16px}.primary:hover{background:#005f44}summary{cursor:pointer;font-size:14px;justify-content:center;padding:4px 0}summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-3px 3px 0}details[open] summary:after{transform:rotate(225deg)}pre{background:#f4f7f7;padding:12px;overflow:auto;font-size:12px;max-height:270px}ol{padding:0;margin:0;counter-reset:item}li{list-style:none;position:relative;padding-left:39px;margin-top:16px;font-size:14px}li:before{counter-increment:item;content:counter(item);position:absolute;left:0;top:1px;border-radius:50%;background:#e3f6ee;color:#006949;width:27px;text-align:center;line-height:27px;font-weight:700}li p{margin-top:3px;font-size:13px}.info{margin-top:22px}.info p,dialog p{font-size:14px;margin:10px 0}.info h2{margin-bottom:8px}footer{padding:25px 0 35px;color:#52646e;font-size:13px}dialog{border:0;border-radius:16px;padding:24px;width:min(420px,92%);color:inherit}dialog::backdrop{background:#10272d66}dialog button{width:100%;margin-top:10px}#custom{display:block;margin-top:14px}#custom[hidden]{display:none}#error{color:#ab281c}#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173933;color:white;padding:10px 18px;border-radius:10px}#status:empty{display:none}
+@media(max-width:800px){.grid{grid-template-columns:100%}.intro{display:block;margin:25px 0 18px}.local{width:fit-content;margin-top:12px}section{padding:18px}.hero{margin:-18px -18px 15px}.option{padding:12px;gap:10px}.fields{grid-template-columns:100%}footer{flex-wrap:wrap}nav{height:62px}nav button{padding:8px 10px}strong{font-size:18px}}
+</style>
+<header><nav><strong><svg viewBox="0 0 32 36"><path fill="#00865e" stroke="none" d="M16 1L30 6Q31 27 16 35Q1 27 2 6Z"/><path stroke="white" stroke-width="3" d="M9 17l5 5 9-10"/></svg>DNS Shield</strong><button id="share"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v12h18V10h-3"/></svg>Share with friends</button></nav></header>
+<main>
+<div class="row intro"><div><h1>iOS DNS Shield Generator</h1><p>Create an encrypted DNS profile to filter content on your iPhone.</p></div><span class="local"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Generated on device</span></div>
+<div class="grid">
+<section id="settings">
+<h2><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>DNS provider</h2>
+<label class="option active"><svg viewBox="0 0 40 42"><path fill="#65b381" d="M2 6Q20 -2 38 6Q38 29 20 41Q2 29 2 6"/><path fill="#438959" d="M20 3Q29 2 38 6Q38 29 20 41"/><path fill="white" d="M7 19Q12 18 17 23Q24 12 34 9Q24 17 18 31Q13 22 7 19"/></svg><span>AdGuard DNS Family Protection<small>Blocks adult sites and malware. Enforces SafeSearch.</small><small>Free · Unlimited · No account required</small></span><input type="radio" name="provider" checked value="0"></label>
+<label class="option"><svg viewBox="0 0 48 40"><path fill="#f6821f" d="M1 31v-4q0-6 7-6a7 7 0 0 1 8-7 13 13 0 0 1 24 8L35 31Z"/><path fill="#faac40" d="M33 31l5-12q10 0 10 12"/><path stroke="white" d="M13 25h23l5-9"/></svg><span>Cloudflare for Families<small>Blocks malware and adult content.</small></span><input type="radio" name="provider" value="1"></label>
+<label class="option"><svg viewBox="0 0 40 42"><path fill="#1688ef" d="M2 6L20 1 38 6V21Q36 33 20 41Q4 33 2 21Z"/><path fill="white" d="M10 28V12h5l10 10V12h5v16h-5L15 18v10Z"/></svg><span>NextDNS<small>Use your own filtering rules with a profile ID.</small></span><input type="radio" name="provider" value="2"></label>
+<label id="custom" hidden>NextDNS profile ID<input type="text" id="pid" placeholder="abc123" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="error"><small id="error"></small></label>
+<hr>
+<h2><svg viewBox="0 0 24 24"><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Profile settings</h2>
+<div class="fields"><label>Profile display name<input type="text" id="title" placeholder="DNS Content Shield" maxlength="80"></label><label>Device / user label <em>(optional)</em><input type="text" id="device" placeholder="e.g. My iPhone" maxlength="100"></label></div>
+<label class="row switch"><span>Always-on DNS<small id="hint"></small></span><input id="always" type="checkbox" role="switch" checked></label>
+</section>
+<aside>
+<section>
+<div class="hero"><svg viewBox="0 0 440 135" aria-hidden="true">
+<defs><linearGradient id="g" x2=".8" y2="1"><stop stop-color="#20be87"/><stop offset="1" stop-color="#007553"/></linearGradient><g id="wire" stroke="#79cdb2" stroke-width="1.2"><path d="M170 52h-38l-21-21H72m105 40H44m125 17h-45l-19 19H85"/><g fill="#fff"><circle cx="72" cy="31" r="4"/><circle cx="44" cy="71" r="4"/><circle cx="85" cy="107" r="4"/></g></g></defs>
+<use href="#wire"/><use href="#wire" transform="translate(440) scale(-1 1)"/>
+<circle cx="220" cy="68" r="62" fill="#c8f1e1" stroke="#abe6d1"/><circle cx="220" cy="68" r="53" fill="#f1fff9" stroke="none"/>
+<path fill="#006347" stroke="#006347" d="M220 17l43 16v26q0 38-43 61-43-23-43-61V33Z"/>
+<path fill="url(#g)" stroke="#00855e" d="M220 14l43 16v26q0 38-43 61-43-23-43-61V30Z"/>
+<path stroke="#86e9be" d="M220 21l36 14v21q0 34-36 53-36-19-36-53V35Z"/>
+<path stroke="white" stroke-width="8" d="M201 62l13 13 25-28"/></svg></div>
+<div class="center"><h3 id="name"></h3><p id="desc"></p></div>
+<button class="primary" id="download"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Download .mobileconfig</button>
+<details><summary><svg viewBox="0 0 24 24"><path d="M6 7l-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>Preview XML</summary><pre id="xml" tabindex="0"></pre><button id="copy">Copy raw XML</button></details>
+</section>
+<section><h2><svg viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M11 19h2"/></svg>Install &amp; lock down</h2>
+<ol><li><b>Download in Safari</b><p>Tap Download, then Allow. If Safari saves a file, open it in Files.</p></li>
+<li><b>Install the profile</b><p>Settings → Profile Downloaded → Install. Review the unsigned profile and enter your passcode.</p></li>
+<li><b>Add Screen Time protection</b><p>Settings → Screen Time → Content &amp; Privacy Restrictions → Content Restrictions → Web Content → Limit Adult Websites. Have a trusted friend set the Screen Time passcode.</p></li></ol></section>
+</aside></div>
+<section class="info"><h2>What stays protected?</h2><p>DNS filtering can block entire domains, including in-app web pages that use system DNS. It can’t hide individual posts on mixed-content apps. SafeSearch depends on the provider and search engine.</p><p>Screen Time adds a separate web filter. A personal iPhone still allows profile removal, and VPNs or apps with their own DNS can bypass filtering. Preventing DNS disablement requires a supervised device.</p><p>This generator sends nothing. Once installed, your iPhone sends DNS queries and any configured NextDNS ID to your chosen resolver. Keep the profile and XML private.</p></section>
+</main><footer><span>Created by <b>ENG ALSHAHAT</b></span><button id="check">Send a friend check-in</button></footer>
+<dialog id="modal"><h2 id="heading"></h2><p id="note"></p><textarea rows="4" aria-label="Message"></textarea><button class="primary" id="send">Share message</button><button id="clip">Copy message</button><button id="close">Close</button></dialog><div role="status" id="status"></div>
+<script>
+const $=id=>document.getElementById(id)
+const providers=['AdGuard Family','Cloudflare for Families','NextDNS']
+function uuid(){
+ if(crypto.randomUUID)return crypto.randomUUID().toUpperCase()
+ const bytes=crypto.getRandomValues(new Uint8Array(16))
+ bytes[6]=bytes[6]&15|64
+ bytes[8]=bytes[8]&63|128
+ return Array.from(bytes,(b,i)=>([4,6,8,10].includes(i)?'-':'')+b.toString(16).padStart(2,'0')).join('').toUpperCase()
+}
+const clean=s=>s.replace(/[^\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu,'').trim()
+const escapeXML=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))
+function plist(v,depth=1){
+ const pad='  '.repeat(depth)
+ if(typeof v==='string')return pad+'<string>'+escapeXML(v)+'</string>'
+ if(typeof v==='number')return pad+'<integer>'+v+'</integer>'
+ const array=Array.isArray(v), tag=array?'array':'dict'
+ return pad+'<'+tag+'>\n'+Object.entries(v).map(([k,x])=>(array?'':pad+'  <key>'+k+'</key>\n')+plist(x,depth+1)).join('\n')+'\n'+pad+'</'+tag+'>'
+}
+function build(){
+ const index=+document.querySelector(':checked[name=provider]').value
+ document.querySelectorAll('.option').forEach((el,i)=>el.classList.toggle('active',i===index))
+ const id=$('pid').value.trim().toLowerCase(),on=$('always').checked
+ $('custom').hidden=index!==2
+ const invalid=index===2&&!/^[a-f0-9]{6}$/.test(id)
+ $('error').textContent=invalid?'Enter six hexadecimal characters (0–9, a–f).':''
+ $('hint').textContent=on?'Keep encrypted DNS active on Wi-Fi and cellular.':'Filter Wi-Fi only. Cellular uses its default DNS.'
+ const title=clean($('title').value)||'DNS Content Shield', label=clean($('device').value)
+ const description=providers[index]+' · DNS over HTTPS'+(label?' · '+label:'')
+ $('name').textContent=title
+ $('desc').textContent=description
+ if(invalid){$('xml').textContent='';return}
+ const url=['https://family.adguard-dns.com/dns-query','https://family.cloudflare-dns.com/dns-query','https://dns.nextdns.io/'+id][index]
+ const base='io.github.dnsshield.profile'
+ const dns={PayloadType:'com.apple.dnsSettings.managed',PayloadVersion:1,PayloadIdentifier:base+'.dns',PayloadUUID:uuid(),PayloadDisplayName:providers[index],DNSSettings:{DNSProtocol:'HTTPS',ServerURL:url},OnDemandRules:on?[{Action:'Connect'}]:[{InterfaceTypeMatch:'WiFi',Action:'Connect'},{Action:'Disconnect'}]}
+ const profile={PayloadType:'Configuration',PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uuid(),PayloadDisplayName:title,PayloadDescription:description,PayloadContent:[dns]}
+ $('xml').textContent='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n'+plist(profile)+'\n</plist>\n'
+}
+$('settings').oninput=build
+build()
+function valid(){if($('xml').textContent)return true;$('pid').focus();return false}
+$('download').onclick=()=>{
+ if(!valid())return
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([$('xml').textContent],{type:'application/x-apple-aspen-config'}))
+ a.download='DNS-Content-Shield.mobileconfig'
+ document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ build()
+}
+let timer
+async function copy(el){
+ try{await navigator.clipboard.writeText(el.value||el.textContent)}
+ catch{
+ if(el.select)el.select()
+ else{const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r)}
+ if(!document.execCommand('copy'))return alert('Select the text and choose Copy.')
+ }
+ if($('modal').open)$('modal').close()
+ $('status').textContent='Copied to clipboard'
+ clearTimeout(timer);timer=setTimeout(()=>$('status').textContent='',2300)
+}
+$('copy').onclick=()=>valid()&&copy($('xml'))
+const message=document.querySelector('textarea')
+function share(check){
+ $('heading').textContent=check?'Friend check-in':'Share with friends'
+ const hosted=/^https?:$/.test(location.protocol)
+ $('note').textContent=check?'This page can’t monitor visits or alert friends automatically. Agree to check in with each other and send only what you choose.':hosted?'Only the public page link is included. Your profile settings stay private.':'Publish index.html on GitHub Pages to include a public link automatically.'
+ message.value=check?'I came across sensitive content today. Could we talk and check our filters together?':'Want to set up iOS DNS Shield and check in with each other?'+(hosted?' '+location.origin+location.pathname:'')
+ $('send').hidden=!navigator.share
+ $('send').style.display=navigator.share?'flex':'none'
+ $('modal').showModal()
+}
+$('share').onclick=()=>share(false)
+$('check').onclick=()=>share(true)
+$('close').onclick=()=>$('modal').close()
+$('clip').onclick=()=>copy(message)
+$('send').onclick=async()=>{try{await navigator.share({text:message.value});$('modal').close()}catch(e){if(e.name!=='AbortError')$('note').textContent='Sharing unavailable. Copy the message instead.'}}
+</script></html>
