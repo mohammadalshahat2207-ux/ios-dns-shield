@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://family.adguard-dns.com/dns-query</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>AdGuard Family</string>
+			<key>PayloadIdentifier</key>
+			<string>io.github.dnsshield.profile.dns</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>811BAC03-DE72-4114-9A04-F967818ED703</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>AdGuard Family - DNS over HTTPS</string>
+	<key>PayloadDisplayName</key>
+	<string>DNS Content Shield</string>
+	<key>PayloadIdentifier</key>
+	<string>io.github.dnsshield.profile</string>
+	<key>PayloadOrganization</key>
+	<string>ENG ALSHAHAT</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>78CE3FE3-8B46-49AB-9E05-5EF7AB134A50</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
